@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+background:black;
+}
+
+/* BACKGROUND IMAGE */
+.bg{
+position:fixed;
+width:100%;
+height:100%;
+background:url("herphoto.jpg");
+background-size:cover;
+background-position:center;
+filter:brightness(25%);
+}
+
+/* ROSES */
+.rose{
+position:absolute;
+top:-50px;
+font-size:22px;
+animation:fall linear infinite;
+opacity:0.8;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+opacity:0.2;
+}
+}
+
+/* HEART PARTICLES */
+#particles{
+position:absolute;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.particle{
+position:absolute;
+color:#ff6ea9;
+font-size:14px;
+text-shadow:0 0 10px #ff4fa3;
+transition:2s ease;
+opacity:0;
+}
+
+/* CENTER CARD */
+.message{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+color:white;
+width:80%;
+}
+
+/* BUTTON AREA */
+.buttons{
+position:fixed;
+bottom:40px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:20px;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+font-size:18px;
+transition:0.3s;
+}
+
+#yes{
+background:#ff4fa3;
+color:white;
+box-shadow:0 0 20px #ff4fa3;
+}
+
+#no{
+background:#222;
+color:white;
+border:1px solid #ff4fa3;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* FINAL */
+#final{
+display:none;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:40px;
+color:white;
+text-align:center;
+text-shadow:0 0 20px pink;
+}
+
+/* CONFETTI */
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+background:red;
+animation:confetti 3s linear forwards;
+}
+
+@keyframes confetti{
+to{
+transform:translateY(100vh) rotate(720deg);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- MUSIC -->
+<audio id="music" autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<div id="particles"></div>
+
+<div class="message" id="message"></div>
+
+<div class="buttons">
+<button id="yes" onclick="yes()">Yes ❤️</button>
+<button id="no" onclick="no()">No 💔</button>
+</div>
+
+<div id="final"></div>
+
+<script>
+const particles=document.getElementById("particles");
+
+const text="I'm sorry I made you mad".split(" ");
+
+const heartPoints=[];
+
+// HEART SHAPE
+for(let t=0;t<Math.PI*2;t+=0.05){
+let x=16*Math.pow(Math.sin(t),3);
+let y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+heartPoints.push({x,y});
+}
+
+// PLACE WORDS ALONG HEART
+heartPoints.forEach((p,i)=>{
+let span=document.createElement("div");
+span.className="particle";
+span.innerText=text[i % text.length];
+
+span.style.left=(window.innerWidth/2 + p.x*18)+"px";
+span.style.top=(window.innerHeight/2 - p.y*18)+"px";
+
+particles.appendChild(span);
+
+setTimeout(()=>{
+span.style.opacity=1;
+},i*40);
+});
+
+// ROSES
+function spawnRoses(){
+setInterval(()=>{
+let rose=document.createElement("div");
+rose.className="rose";
+rose.innerText="🌹";
+rose.style.left=Math.random()*window.innerWidth+"px";
+rose.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(rose);
+
+setTimeout(()=>rose.remove(),6000);
+},300);
+}
+spawnRoses();
+
+// MESSAGE CENTER TEXT
+document.getElementById("message").innerHTML=`
+<h1>❤️ I'm Sorry ❤️</h1>
+<p>Do you forgive me?</p>
+`;
+
+// NO RESPONSE LOOP
+let noStage=0;
+
+function no(){
+let msg=document.getElementById("message");
+
+noStage++;
+
+if(noStage===1){
+msg.innerHTML="Are you sure? 💔";
+}
+else if(noStage===2){
+msg.innerHTML="I put a lot of time and effort into this 😭💔";
+}
+else if(noStage===3){
+msg.innerHTML="So all of this means nothing to you...? 🥀";
+}
+else if(noStage===4){
+msg.innerHTML="I'm still going to try... because you matter ❤️";
+}
+else{
+msg.innerHTML="I won't give up on you... 💔❤️";
+}
+}
+
+// YES RESPONSE
+function yes(){
+document.querySelector(".buttons").style.display="none";
+document.getElementById("message").style.display="none";
+
+document.getElementById("final").style.display="block";
+document.getElementById("final").innerHTML="I'm really glad ❤️";
+
+launchConfetti();
+}
+
+function launchConfetti(){
+for(let i=0;i<120;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*window.innerWidth+"px";
+c.style.backgroundColor=["#ff4fa3","#fff","#ffcc00"][Math.floor(Math.random()*3)];
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),3000);
+}
+}
+</script>
+
+</body>
+</html>
